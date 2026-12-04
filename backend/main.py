@@ -102,6 +102,8 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+        "https://ai-fitness-wellness-coach-qs060nr1a-akshayl12.vercel.app",
+        "https://ai-fitness-wellness-coach-one.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
