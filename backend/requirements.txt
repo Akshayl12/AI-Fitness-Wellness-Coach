@@ -9,3 +9,4 @@ requests
 httpx
 python-multipart
 psycopg2-binary
+Pillow
