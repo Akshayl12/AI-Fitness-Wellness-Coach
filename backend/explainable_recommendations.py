@@ -5,8 +5,9 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 router = APIRouter(prefix="/features/explain", tags=["Explainable Recommendations"])
-MODEL = os.getenv("OLLAMA_TEXT_MODEL", "qwen2.5:1.5b")
-OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
+
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+MODEL = "openai/gpt-oss-20b"
 
 
 class ExplainRequest(BaseModel):
@@ -17,6 +18,14 @@ class ExplainRequest(BaseModel):
 
 @router.post("/")
 def explain(data: ExplainRequest):
+    api_key = os.getenv("GROQ_API_KEY")
+
+    if not api_key:
+        raise HTTPException(
+            status_code=503,
+            detail="Groq API key is not configured."
+        )
+
     prompt = f"""
 Explain this recommendation without inventing personal information.
 
@@ -32,13 +41,33 @@ Provide:
 
 Do not diagnose or claim guaranteed results.
 """
+
     try:
         response = requests.post(
-            f"{OLLAMA_URL}/api/generate",
-            json={"model": MODEL, "prompt": prompt, "stream": False},
+            GROQ_URL,
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+            },
+            json={
+                "model": MODEL,
+                "messages": [
+                    {"role": "user", "content": prompt}
+                ],
+                "temperature": 0.5,
+                "max_completion_tokens": 1024,
+            },
             timeout=90,
         )
+
         response.raise_for_status()
-        return {"explanation": response.json().get("response", "").strip()}
+
+        explanation = response.json()["choices"][0]["message"]["content"].strip()
+
+        return {"explanation": explanation}
+
     except requests.RequestException:
-        raise HTTPException(status_code=503, detail="Local Ollama is unavailable.")
+        raise HTTPException(
+            status_code=503,
+            detail="Groq AI service is currently unavailable."
+        )

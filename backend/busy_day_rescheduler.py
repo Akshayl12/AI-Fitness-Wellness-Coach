@@ -6,8 +6,8 @@ import requests
 
 router = APIRouter(prefix="/features/rescheduler", tags=["Busy-Day Rescheduler"])
 
-OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
-MODEL = os.getenv("OLLAMA_TEXT_MODEL", "qwen2.5:1.5b")
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+MODEL = "openai/gpt-oss-20b"
 
 
 class RescheduleRequest(BaseModel):
@@ -19,6 +19,14 @@ class RescheduleRequest(BaseModel):
 
 @router.post("/")
 def reschedule(data: RescheduleRequest):
+    api_key = os.getenv("GROQ_API_KEY")
+
+    if not api_key:
+        raise HTTPException(
+            status_code=503,
+            detail="Groq API key is not configured."
+        )
+
     prompt = f"""
 Create a realistic workout recovery schedule.
 
@@ -32,19 +40,39 @@ Do not double the workload to compensate for a missed workout.
 Include rest or recovery when appropriate.
 Keep the plan beginner-friendly and avoid medical claims.
 """
+
     try:
         response = requests.post(
-            f"{OLLAMA_URL}/api/generate",
-            json={"model": MODEL, "prompt": prompt, "stream": False},
+            GROQ_URL,
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+            },
+            json={
+                "model": MODEL,
+                "messages": [
+                    {"role": "user", "content": prompt}
+                ],
+                "temperature": 0.7,
+                "max_completion_tokens": 2048,
+            },
             timeout=90,
         )
+
         response.raise_for_status()
-        plan = response.json().get("response", "").strip()
+
+        plan = response.json()["choices"][0]["message"]["content"].strip()
+
         if not plan:
-            raise HTTPException(status_code=502, detail="The AI returned an empty plan.")
+            raise HTTPException(
+                status_code=502,
+                detail="The AI returned an empty plan."
+            )
+
         return {"plan": plan, "model": MODEL}
+
     except requests.RequestException:
         raise HTTPException(
             status_code=503,
-            detail="Ollama is unavailable. Start Ollama and check the configured model.",
+            detail="Groq AI service is currently unavailable."
         )

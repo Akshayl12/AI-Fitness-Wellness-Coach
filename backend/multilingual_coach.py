@@ -4,10 +4,14 @@ import requests
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
-router = APIRouter(prefix="/features/language", tags=["Multilingual Coach"])
 
-MODEL = os.getenv("OLLAMA_TEXT_MODEL", "qwen2.5:1.5b")
-OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
+router = APIRouter(
+    prefix="/features/language",
+    tags=["Multilingual Coach"],
+)
+
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+MODEL = "openai/gpt-oss-20b"
 
 
 class CoachRequest(BaseModel):
@@ -22,12 +26,26 @@ def coach(data: CoachRequest):
     if data.language not in languages:
         raise HTTPException(
             status_code=400,
-            detail="Choose English, Hindi, or Kannada."
+            detail="Choose English, Hindi, or Kannada.",
+        )
+
+    api_key = os.getenv("GROQ_API_KEY")
+
+    if not api_key:
+        raise HTTPException(
+            status_code=503,
+            detail="Groq API key is not configured.",
         )
 
     prompt = f"""
 You are a friendly fitness and wellness coach.
-Reply in {data.language}, using clear and respectful language.
+
+Reply ONLY in {data.language}.
+Use clear, natural, respectful language that is easy to understand.
+
+If the selected language is Kannada, respond in Kannada script.
+If the selected language is Hindi, respond in Devanagari script.
+
 Do not diagnose illness, prescribe medication, or invent personal information.
 For urgent or medical concerns, advise seeking qualified medical help.
 
@@ -35,31 +53,51 @@ User message:
 {data.message}
 """
 
+    payload = {
+        "model": MODEL,
+        "messages": [
+            {
+                "role": "system",
+                "content": (
+                    "You are a helpful multilingual fitness and "
+                    "wellness assistant. Follow the requested language."
+                ),
+            },
+            {
+                "role": "user",
+                "content": prompt,
+            },
+        ],
+        "temperature": 0.5,
+        "max_completion_tokens": 2048,
+    }
+
     try:
         response = requests.post(
-            f"{OLLAMA_URL}/api/generate",
-            json={
-                "model": MODEL,
-                "prompt": prompt,
-                "stream": False
+            GROQ_URL,
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
             },
-            timeout=120,
+            json=payload,
+            timeout=90,
         )
 
-        if not response.ok:
-            raise HTTPException(
-                status_code=502,
-                detail=f"Ollama returned HTTP {response.status_code}: "
-                       f"{response.text[:500]}"
-            )
+        response.raise_for_status()
 
         result = response.json()
-        reply = result.get("response", "").strip()
+
+        reply = (
+            result.get("choices", [{}])[0]
+            .get("message", {})
+            .get("content", "")
+            .strip()
+        )
 
         if not reply:
             raise HTTPException(
                 status_code=502,
-                detail="Ollama returned an empty reply."
+                detail="Groq returned an empty reply.",
             )
 
         return {
@@ -67,27 +105,26 @@ User message:
             "reply": reply,
         }
 
-    except requests.ConnectionError:
-        raise HTTPException(
-            status_code=503,
-            detail=f"Cannot connect to Ollama at {OLLAMA_URL}. "
-                   "Check that Ollama is running."
-        )
-
     except requests.Timeout:
         raise HTTPException(
             status_code=504,
-            detail="Ollama took too long to respond. Try again."
+            detail="Groq took too long to respond. Please try again.",
         )
 
-    except requests.RequestException as exc:
+    except requests.HTTPError:
         raise HTTPException(
             status_code=502,
-            detail=f"Ollama request failed: {str(exc)[:300]}"
+            detail="Groq returned an error while generating the reply.",
         )
 
-    except ValueError:
+    except requests.RequestException:
+        raise HTTPException(
+            status_code=503,
+            detail="Cannot connect to Groq AI service.",
+        )
+
+    except (ValueError, IndexError, KeyError, TypeError):
         raise HTTPException(
             status_code=502,
-            detail="Ollama returned an invalid response."
+            detail="Groq returned an invalid response.",
         )

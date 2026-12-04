@@ -1,12 +1,15 @@
+
 import base64
 import json
+import os
+from io import BytesIO
 
 import requests
+from PIL import Image
 
 
-OLLAMA_URL = "http://localhost:11434/api/generate"
-TEXT_MODEL = "qwen2.5:1.5b"
-VISION_MODEL = "qwen2.5vl:3b"
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+MODEL_NAME = "qwen/qwen3.8-27b"
 
 
 def generate_recipes(
@@ -28,6 +31,11 @@ def generate_recipes(
 
     if budget < 0:
         raise ValueError("Budget cannot be negative.")
+
+    api_key = os.getenv("GROQ_API_KEY")
+
+    if not api_key:
+        raise RuntimeError("GROQ_API_KEY is not configured.")
 
     prompt = f"""
 You are a practical home-cooking assistant.
@@ -63,32 +71,71 @@ Rules:
 }}
 """
 
-    payload = {
-        "model": VISION_MODEL if image_bytes else TEXT_MODEL,
-        "prompt": prompt,
-        "stream": False,
-        "format": "json",
-    }
-
     if image_bytes:
-        payload["images"] = [
-            base64.b64encode(image_bytes).decode("utf-8")
-        ]
+        try:
+            image = Image.open(BytesIO(image_bytes))
+            image_format = image.format
+
+            mime_types = {
+                "JPEG": "image/jpeg",
+                "PNG": "image/png",
+                "WEBP": "image/webp",
+                "GIF": "image/gif",
+            }
+
+            mime_type = mime_types.get(image_format)
+
+            if not mime_type:
+                raise ValueError("Unsupported food image format.")
+
+            base64_image = base64.b64encode(image_bytes).decode("utf-8")
+
+            user_content = [
+                {"type": "text", "text": prompt},
+                {
+                    "type": "image_url",
+                    "image_url": {
+                        "url": f"data:{mime_type};base64,{base64_image}"
+                    },
+                },
+            ]
+
+        except Exception as exc:
+            raise ValueError("Could not process the uploaded food image.") from exc
+
+    else:
+        user_content = prompt
 
     try:
         response = requests.post(
-            OLLAMA_URL,
-            json=payload,
+            GROQ_URL,
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+            },
+            json={
+                "model": MODEL_NAME,
+                "messages": [
+                    {"role": "user", "content": user_content}
+                ],
+                "temperature": 0.5,
+                "max_completion_tokens": 4096,
+                "response_format": {"type": "json_object"},
+            },
             timeout=180,
         )
+
         response.raise_for_status()
+
         result = response.json()
-        output = json.loads(result["response"])
+        content = result["choices"][0]["message"]["content"]
+        output = json.loads(content)
 
     except requests.RequestException as exc:
         raise RuntimeError(
-            "Could not connect to Ollama. Make sure Ollama is running."
+            f"Groq recipe generation failed: {exc}"
         ) from exc
+
     except (KeyError, ValueError, TypeError) as exc:
         raise RuntimeError(
             "The AI returned an invalid recipe response. Please try again."

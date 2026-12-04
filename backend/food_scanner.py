@@ -2,6 +2,7 @@
 import base64
 import io
 import json
+import os
 import re
 
 import httpx
@@ -20,8 +21,8 @@ router = APIRouter(
     tags=["AI Food Scanner"],
 )
 
-OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
-VISION_MODEL = "qwen2.5vl:3b"
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+VISION_MODEL = "qwen/qwen3.8-27b"
 MAX_IMAGE_BYTES = 8 * 1024 * 1024
 
 ALLOWED_TYPES = {"image/jpeg", "image/png", "image/webp"}
@@ -119,9 +120,9 @@ def clean_text(value, default="", limit=2000):
 
 
 def extract_json(response_text):
-    """Parse JSON returned by Ollama, including fenced JSON."""
+    """Parse JSON returned by Groq, including fenced JSON."""
     if not isinstance(response_text, str) or not response_text.strip():
-        raise ValueError("Ollama returned an empty response.")
+        raise ValueError("Groq returned an empty response.")
 
     response_text = response_text.strip()
 
@@ -235,7 +236,6 @@ async def analyze_food(
     current_user: User = Depends(get_scanner_user),
     db: Session = Depends(get_db),
 ):
-    # Validate the uploaded image type.
     if file.content_type not in ALLOWED_TYPES:
         raise HTTPException(
             status_code=400,
@@ -256,7 +256,6 @@ async def analyze_food(
             detail="Image must be smaller than 8 MB.",
         )
 
-    # Verify the image and convert it to a compressed JPEG.
     try:
         with Image.open(io.BytesIO(raw_image)) as img:
             img.verify()
@@ -278,7 +277,6 @@ async def analyze_food(
             detail="Unable to read the image. Try another photo.",
         )
 
-    # Ask the vision model to estimate each visible food separately.
     prompt = """
 You are an Indian food identification and nutrition estimation assistant.
 
@@ -339,22 +337,48 @@ Rules:
 - Do not include Markdown or text outside the JSON object.
 """
 
+    api_key = os.getenv("GROQ_API_KEY")
+
+    if not api_key:
+        raise HTTPException(
+            status_code=503,
+            detail="Groq API key is not configured.",
+        )
+
     payload = {
         "model": VISION_MODEL,
-        "prompt": prompt,
-        "images": [image_data],
-        "stream": False,
-        "format": "json",
-        "options": {
-            "temperature": 0.1,
+        "messages": [
+            {
+                "role": "user",
+                "content": [
+                    {
+                        "type": "text",
+                        "text": prompt,
+                    },
+                    {
+                        "type": "image_url",
+                        "image_url": {
+                            "url": f"data:image/jpeg;base64,{image_data}",
+                        },
+                    },
+                ],
+            }
+        ],
+        "temperature": 0.1,
+        "max_completion_tokens": 4096,
+        "response_format": {
+            "type": "json_object"
         },
     }
 
-    # Call Ollama.
     try:
-        async with httpx.AsyncClient(timeout=600.0) as client:
+        async with httpx.AsyncClient(timeout=180.0) as client:
             response = await client.post(
-                OLLAMA_URL,
+                GROQ_URL,
+                headers={
+                    "Authorization": f"Bearer {api_key}",
+                    "Content-Type": "application/json",
+                },
                 json=payload,
             )
             response.raise_for_status()
@@ -363,39 +387,42 @@ Rules:
     except httpx.ConnectError:
         raise HTTPException(
             status_code=503,
-            detail="Cannot connect to Ollama. Check that Ollama is running.",
+            detail="Cannot connect to Groq AI service.",
         )
 
     except httpx.TimeoutException:
         raise HTTPException(
             status_code=504,
-            detail="Analysis timed out. Try again with a smaller image.",
+            detail="Food analysis timed out. Please try again.",
         )
 
     except httpx.HTTPStatusError:
         raise HTTPException(
             status_code=502,
-            detail="Ollama returned an error. Check your vision model.",
+            detail="Groq returned an error during food analysis.",
         )
 
     except (ValueError, KeyError):
         raise HTTPException(
             status_code=502,
-            detail="Could not read Ollama's response.",
+            detail="Could not read Groq's response.",
         )
 
-    # Parse the model response.
     try:
-        response_text = ai_response.get("response", "")
+        response_text = (
+            ai_response.get("choices", [{}])[0]
+            .get("message", {})
+            .get("content", "")
+        )
+
         result = extract_json(response_text)
 
-    except (ValueError, json.JSONDecodeError, TypeError):
+    except (ValueError, json.JSONDecodeError, TypeError, IndexError):
         raise HTTPException(
             status_code=502,
             detail="The AI returned an invalid result. Try again.",
         )
 
-    # Normalize food items and calculate consistent totals.
     clean_foods = normalize_foods(result.get("foods", []))
     totals = calculate_totals(clean_foods)
 
@@ -426,8 +453,6 @@ Rules:
         limit=2000,
     )
 
-    # If the model identified food but returned all zero values,
-    # do not silently present the scan as a successful nutrition estimate.
     if clean_foods:
         all_nutrition_zero = all(
             food["calories_kcal"] == 0
@@ -448,7 +473,6 @@ Rules:
                 ),
             )
 
-    # Save the analysis to the authenticated user's food history.
     food_log = FoodLog(
         user_id=current_user.id,
         meal_name=meal_name,

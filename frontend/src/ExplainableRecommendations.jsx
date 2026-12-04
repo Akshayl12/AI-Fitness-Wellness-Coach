@@ -3,7 +3,7 @@ import { useState } from "react";
 import "./FeatureBase.css";
 import "./ExplainableRecommendations.css";
 
-const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
+const API = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
 
 export default function ExplainableRecommendations() {
   const [recommendation, setRecommendation] = useState("A 20-minute beginner strength session");

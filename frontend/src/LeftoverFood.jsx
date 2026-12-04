@@ -3,7 +3,7 @@ import { useState } from "react";
 import "./FeatureBase.css";
 import "./LeftoverFood.css";
 
-const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
+const API = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
 
 export default function LeftoverFood() {
   const [ingredients, setIngredients] = useState("Rice, carrots, peas");

@@ -681,7 +681,7 @@ def chat_endpoint(
     except Exception as exc:
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,
-            detail="The AI coach could not respond. Check that Ollama is running.",
+            detail="The AI coach could not respond. Please try again later or check the Groq API configuration.",
         ) from exc
 # -------------------- Budget-based meal planner --------------------
 

@@ -1,13 +1,19 @@
 
+import os
 import requests
 
 
-OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
-MODEL_NAME = "qwen2.5:1.5b"
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+MODEL_NAME = "openai/gpt-oss-20b"
 
 
 def generate_workout(profile: dict) -> str:
-    
+
+    api_key = os.getenv("GROQ_API_KEY")
+
+    if not api_key:
+        raise ValueError("GROQ_API_KEY is not configured")
+
     prompt = f"""
 You are a practical, supportive fitness coach creating a safe plan.
 
@@ -41,24 +47,29 @@ Requirements:
 Return only the workout plan.
 """
 
-
-
-
     try:
         response = requests.post(
-            OLLAMA_URL,
+            GROQ_URL,
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+            },
             json={
                 "model": MODEL_NAME,
-                "prompt": prompt,
-                "stream": False,
+                "messages": [
+                    {"role": "user", "content": prompt}
+                ],
+                "temperature": 0.7,
+                "max_completion_tokens": 4096,
             },
             timeout=180,
         )
+
         response.raise_for_status()
-        result = response.json()
-        return result["response"].strip()
+
+        return response.json()["choices"][0]["message"]["content"].strip()
 
     except requests.RequestException as exc:
         raise RuntimeError(
-            "Could not connect to Ollama. Check that Ollama is running."
+            f"Could not generate workout using Groq: {exc}"
         ) from exc

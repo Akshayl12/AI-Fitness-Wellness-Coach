@@ -237,7 +237,7 @@ function FeaturePage({ page, onBack }) {
       } catch (err) {
         setError(
           err.message ||
-            "Could not reschedule your workout. Check that the backend and Ollama are running."
+            "Could not reschedule your workout. Please check the backend and try again."
         );
       } finally {
         setLoading(false);

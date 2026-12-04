@@ -1,14 +1,20 @@
 
+import os
 import requests
 from collections import Counter
 from datetime import datetime, timedelta
 
-from ai_chat import OLLAMA_URL, MODEL_NAME
-
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+MODEL_NAME = "openai/gpt-oss-20b"
 
 
 def generate_ai_insights(weekly_summary):
-    """Generate concise, data-grounded wellness insights with local Ollama."""
+    """Generate concise, data-grounded wellness insights using Groq."""
+
+    api_key = os.getenv("GROQ_API_KEY")
+
+    if not api_key:
+        raise RuntimeError("Groq API key is not configured.")
 
     prompt = f"""
 You are FitBuddy, a supportive fitness and wellness coach.
@@ -25,6 +31,7 @@ Important rules:
 - If wellness data is missing, say it cannot yet be assessed.
 - Give practical, gentle suggestions based on the available data.
 - Do not recommend adding food logs just to increase their count.
+- Avoid restrictive eating or excessive exercise advice.
 
 Weekly summary:
 {weekly_summary}
@@ -52,32 +59,66 @@ Formatting requirements:
 - Do not add any other headings or sections.
 """
 
+    payload = {
+        "model": MODEL_NAME,
+        "messages": [
+            {
+                "role": "system",
+                "content": (
+                    "You are a supportive, careful wellness assistant. "
+                    "Use only the supplied data and follow the requested format."
+                ),
+            },
+            {
+                "role": "user",
+                "content": prompt,
+            },
+        ],
+        "temperature": 0.4,
+        "max_completion_tokens": 1024,
+    }
+
     try:
         response = requests.post(
-            OLLAMA_URL,
-            json={
-                "model": MODEL_NAME,
-                "prompt": prompt,
-                "stream": False,
+            GROQ_URL,
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
             },
-            timeout=120,
+            json=payload,
+            timeout=90,
         )
+
         response.raise_for_status()
 
-        result = response.json().get("response", "").strip()
+        result = response.json()
+        answer = (
+            result.get("choices", [{}])[0]
+            .get("message", {})
+            .get("content", "")
+            .strip()
+        )
 
-        if not result:
-            raise RuntimeError("Ollama returned an empty response.")
+        if not answer:
+            raise RuntimeError("Groq returned an empty response.")
 
-        return result
+        return answer
 
-    except (requests.RequestException, ValueError, RuntimeError) as exc:
+    except requests.Timeout as exc:
         raise RuntimeError(
-            "AI insights are temporarily unavailable. "
-            "Please check that Ollama is running."
+            "Groq took too long to respond. Please try again."
         ) from exc
 
+    except requests.RequestException as exc:
+        raise RuntimeError(
+            "AI insights are temporarily unavailable. "
+            "Please check the Groq connection."
+        ) from exc
 
+    except (ValueError, KeyError, IndexError, TypeError) as exc:
+        raise RuntimeError(
+            "The AI returned an invalid response. Please try again."
+        ) from exc
 
 
 def analyze_weekly_patterns(
@@ -157,7 +198,6 @@ def analyze_weekly_patterns(
     common_mood = Counter(mood_values).most_common(1)
     most_common_mood = common_mood[0][0] if common_mood else None
 
-    # Workout plans and completed workouts are separate measures.
     completed_workouts = [
         workout
         for workout in recent_workouts
@@ -200,26 +240,16 @@ def analyze_weekly_patterns(
     findings = []
 
     if sleep_average is not None:
-        if sleep_average < 7:
-            findings.append(
-                "Average logged sleep is below 7 hours. "
-                "Consider whether a consistent bedtime may help."
-            )
-        elif sleep_average <= 9:
-            findings.append(
-                "Average logged sleep is within the commonly "
-                "recommended adult range."
-            )
-        else:
-            findings.append(
-                "Average logged sleep is above 9 hours. "
-                "Individual sleep needs and sleep quality vary."
-            )
-
-    if water_average is not None and water_average < 2:
         findings.append(
-            "Logged water intake averages below 2 litres. "
-            "Individual hydration needs vary."
+            f"Average logged sleep was {sleep_average} hours. "
+            "Sleep needs vary by age and individual; consider "
+            "whether the sleep routine feels restful."
+        )
+
+    if water_average is not None:
+        findings.append(
+            f"Average logged water intake was {water_average} litres. "
+            "Hydration needs vary with the person and their circumstances."
         )
 
     if energy_average is not None and energy_average < 5:
