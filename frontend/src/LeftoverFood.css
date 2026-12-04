@@ -1,0 +1,13 @@
+
+.leftovers-feature {
+  --feature-accent: #fb923c;
+}
+
+.leftovers-feature .feature-button {
+  background: var(--feature-accent);
+}
+
+.leftovers-feature textarea {
+  min-height: 110px;
+  resize: vertical;
+}

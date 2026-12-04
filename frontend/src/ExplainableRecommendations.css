@@ -1,0 +1,13 @@
+
+.explain-feature {
+  --feature-accent: #fbbf24;
+}
+
+.explain-feature .feature-button {
+  background: var(--feature-accent);
+}
+
+.explain-feature textarea {
+  min-height: 100px;
+  resize: vertical;
+}

@@ -1,0 +1,1072 @@
+
+/* =========================================
+   WORKOUT PLANNER
+   Black + Lime Yellow + Neon Green
+========================================= */
+
+.workout-planner {
+  --wp-bg: #090a09;
+  --wp-card: #151715;
+  --wp-card-2: #101210;
+  --wp-yellow: #d5ff78;
+  --wp-green: #27e8b5;
+  --wp-text: #f2f4ed;
+  --wp-muted: #a1a99b;
+  --wp-border: rgba(213, 255, 120, 0.14);
+  --wp-green-soft: rgba(39, 232, 181, 0.08);
+
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 32px);
+  color: var(--wp-text);
+  background: var(--wp-bg);
+  border-radius: 22px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.workout-planner *,
+.workout-planner *::before,
+.workout-planner *::after {
+  box-sizing: border-box;
+}
+
+.workout-planner button,
+.workout-planner input,
+.workout-planner select {
+  font: inherit;
+}
+
+.workout-planner button {
+  cursor: pointer;
+}
+
+/* Hero */
+
+.wp-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  overflow: hidden;
+  padding: clamp(24px, 4vw, 42px);
+  border: 1px solid var(--wp-border);
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(213, 255, 120, 0.13),
+      transparent 34%
+    ),
+    linear-gradient(120deg, #171b14, #101210 70%);
+}
+
+.wp-eyebrow,
+.wp-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--wp-green);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+.wp-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--wp-green);
+  box-shadow: 0 0 12px rgba(39, 232, 181, 0.65);
+}
+
+.wp-hero h1 {
+  margin: 14px 0 8px;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+.wp-hero h1 span {
+  color: var(--wp-yellow);
+}
+
+.wp-hero p {
+  max-width: 520px;
+  margin: 0;
+  color: var(--wp-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.wp-hero-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 90px;
+  height: 90px;
+  border: 1px solid rgba(213, 255, 120, 0.25);
+  border-radius: 24px;
+  color: var(--wp-yellow);
+  background: rgba(213, 255, 120, 0.06);
+  font-size: 54px;
+  transform: rotate(8deg);
+}
+
+/* Summary cards */
+
+.wp-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.wp-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--wp-border);
+  border-radius: 16px;
+  background: var(--wp-card);
+}
+
+.wp-stat-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  height: 42px;
+  border-radius: 13px;
+  color: var(--wp-yellow);
+  background: rgba(213, 255, 120, 0.09);
+  font-size: 22px;
+}
+
+.wp-stat-card p {
+  margin: 0 0 5px;
+  color: var(--wp-muted);
+  font-size: 12px;
+}
+
+.wp-stat-card strong {
+  color: var(--wp-text);
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+.wp-stat-card strong small {
+  color: var(--wp-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Main panels */
+
+.wp-panel {
+  margin-top: 18px;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--wp-border);
+  border-radius: 20px;
+  background: var(--wp-card);
+}
+
+.wp-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.wp-section-heading h2 {
+  margin: 7px 0 0;
+  color: var(--wp-text);
+  font-size: clamp(21px, 3vw, 27px);
+  letter-spacing: -0.025em;
+}
+
+.wp-pill {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: 7px 10px;
+  border: 1px solid rgba(39, 232, 181, 0.22);
+  border-radius: 999px;
+  color: var(--wp-green);
+  background: var(--wp-green-soft);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+/* Goal selection */
+
+.wp-goal-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.wp-goal-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 125px;
+  padding: 15px;
+  border: 1px solid var(--wp-border);
+  border-radius: 14px;
+  text-align: left;
+  color: var(--wp-text);
+  background: var(--wp-card-2);
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    transform 0.2s;
+}
+
+.wp-goal-option:hover {
+  transform: translateY(-2px);
+  border-color: rgba(213, 255, 120, 0.45);
+}
+
+.wp-goal-option.is-selected {
+  border-color: var(--wp-yellow);
+  background: rgba(213, 255, 120, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(213, 255, 120, 0.08);
+}
+
+.wp-goal-check {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 8px;
+  color: var(--wp-yellow);
+  background: rgba(213, 255, 120, 0.1);
+  font-size: 14px;
+}
+
+.wp-goal-option strong {
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.wp-goal-option small {
+  color: var(--wp-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Settings */
+
+.wp-settings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 22px;
+}
+
+.wp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: var(--wp-muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.wp-field select,
+.wp-date-field input,
+.wp-week-day select {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid var(--wp-border);
+  border-radius: 10px;
+  outline: none;
+  color: var(--wp-text);
+  background: #101210;
+}
+
+.wp-duration-field > span:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.wp-duration-field > span:first-child strong {
+  color: var(--wp-yellow);
+}
+
+.wp-duration-field input {
+  width: 100%;
+  accent-color: var(--wp-green);
+  cursor: pointer;
+}
+
+.wp-range-labels {
+  display: flex;
+  justify-content: space-between;
+  color: var(--wp-muted);
+}
+
+.wp-range-labels small {
+  font-size: 10px;
+}
+
+.wp-personalized-note {
+  margin: 20px 0 0;
+  padding: 13px 15px;
+  border-left: 3px solid var(--wp-green);
+  border-radius: 0 10px 10px 0;
+  color: var(--wp-muted);
+  background: var(--wp-green-soft);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.wp-personalized-note strong {
+  color: var(--wp-green);
+}
+
+/* Date selector */
+
+.wp-date-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: min(100%, 210px);
+  color: var(--wp-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.wp-date-field input {
+  color-scheme: dark;
+}
+
+/* Workout categories */
+
+.wp-category-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--wp-border);
+}
+
+.wp-category-tabs button {
+  padding: 9px 14px;
+  border: 1px solid var(--wp-border);
+  border-radius: 999px;
+  color: var(--wp-muted);
+  background: #101210;
+  font-size: 12px;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.wp-category-tabs button:hover {
+  border-color: rgba(213, 255, 120, 0.5);
+  color: var(--wp-text);
+}
+
+.wp-category-tabs button.is-active {
+  border-color: var(--wp-yellow);
+  color: #11150b;
+  background: var(--wp-yellow);
+}
+
+.wp-workout-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.wp-workout-intro h3 {
+  margin: 6px 0 5px;
+  font-size: 19px;
+}
+
+.wp-workout-intro h3 span {
+  color: var(--wp-green);
+}
+
+.wp-workout-intro p {
+  margin: 0;
+  color: var(--wp-muted);
+  font-size: 12px;
+}
+
+.wp-duration-badge {
+  flex: 0 0 auto;
+  padding: 8px 11px;
+  border: 1px solid var(--wp-border);
+  border-radius: 10px;
+  color: var(--wp-yellow);
+  background: #101210;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+/* Exercise cards */
+
+.wp-exercise-list {
+  display: grid;
+  gap: 10px;
+}
+
+.wp-exercise-card {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 14px;
+  padding: 17px;
+  border: 1px solid var(--wp-border);
+  border-radius: 15px;
+  background: #101210;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.wp-exercise-card.is-complete {
+  border-color: rgba(39, 232, 181, 0.42);
+  background: rgba(39, 232, 181, 0.045);
+}
+
+.wp-exercise-number {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  color: var(--wp-yellow);
+  background: rgba(213, 255, 120, 0.08);
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.wp-exercise-content {
+  min-width: 0;
+}
+
+.wp-exercise-topline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wp-muscle-tag {
+  padding: 4px 7px;
+  border-radius: 5px;
+  color: var(--wp-green);
+  background: rgba(39, 232, 181, 0.08);
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.wp-exercise-time {
+  color: var(--wp-muted);
+  font-size: 10px;
+}
+
+.wp-exercise-card h4 {
+  margin: 9px 0 6px;
+  color: var(--wp-text);
+  font-size: 15px;
+}
+
+.wp-exercise-instructions {
+  margin: 0;
+  color: var(--wp-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.wp-exercise-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.wp-exercise-metrics span {
+  padding: 6px 8px;
+  border: 1px solid var(--wp-border);
+  border-radius: 7px;
+  color: var(--wp-muted);
+  font-size: 10px;
+}
+
+.wp-exercise-metrics strong {
+  color: var(--wp-text);
+}
+
+.wp-equipment {
+  margin: 10px 0 0;
+  color: var(--wp-muted);
+  font-size: 10px;
+}
+
+.wp-equipment span {
+  color: #d8ddcf;
+  font-weight: 750;
+}
+
+.wp-complete-check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--wp-muted);
+  font-size: 10px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.wp-complete-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--wp-green);
+}
+
+/* Session progress */
+
+.wp-active-progress {
+  margin: 0 0 15px;
+  padding: 13px 14px;
+  border: 1px solid rgba(39, 232, 181, 0.2);
+  border-radius: 12px;
+  background: var(--wp-green-soft);
+}
+
+.wp-progress-copy {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 11px;
+}
+
+.wp-progress-copy strong {
+  color: var(--wp-green);
+}
+
+.wp-progress-copy span {
+  color: var(--wp-muted);
+}
+
+.wp-progress-track {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.wp-progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--wp-green);
+  transition: width 0.2s ease;
+}
+
+/* Buttons and feedback */
+
+.wp-session-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.wp-primary-button,
+.wp-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 46px;
+  padding: 12px 18px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 850;
+  transition: transform 0.2s;
+}
+
+.wp-primary-button {
+  color: #10140a;
+  background: var(--wp-yellow);
+}
+
+.wp-primary-button:hover,
+.wp-secondary-button:hover {
+  transform: translateY(-1px);
+}
+
+.wp-primary-button span {
+  font-size: 17px;
+}
+
+.wp-secondary-button {
+  border-color: var(--wp-border);
+  color: var(--wp-text);
+  background: #101210;
+}
+
+.wp-action-hint {
+  flex: 1 1 230px;
+  color: var(--wp-muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.wp-message {
+  margin: 14px 0 0;
+  padding: 11px 13px;
+  border: 1px solid rgba(39, 232, 181, 0.2);
+  border-radius: 9px;
+  color: var(--wp-green);
+  background: var(--wp-green-soft);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Weekly schedule */
+
+.wp-muted-copy {
+  margin: -10px 0 18px;
+  color: var(--wp-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.wp-week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.wp-week-day {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  padding: 12px 9px;
+  border: 1px solid var(--wp-border);
+  border-radius: 12px;
+  background: #101210;
+}
+
+.wp-week-day > span {
+  color: var(--wp-text);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.wp-week-day select {
+  min-height: 38px;
+  padding: 7px 5px;
+  font-size: 10px;
+}
+
+.wp-week-day small {
+  min-height: 25px;
+  color: var(--wp-muted);
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.wp-week-day.is-rest {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.wp-text-button {
+  margin-top: 15px;
+  padding: 7px 0;
+  border: 0;
+  color: var(--wp-green);
+  background: transparent;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.wp-text-button:hover {
+  color: var(--wp-yellow);
+}
+
+/* Workout history */
+
+.wp-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  border: 1px dashed var(--wp-border);
+  border-radius: 14px;
+  text-align: center;
+  background: #101210;
+}
+
+.wp-empty-state > span {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 14px;
+  color: var(--wp-yellow);
+  background: rgba(213, 255, 120, 0.09);
+  font-size: 24px;
+}
+
+.wp-empty-state h3 {
+  margin: 12px 0 6px;
+  font-size: 15px;
+}
+
+.wp-empty-state p {
+  max-width: 360px;
+  margin: 0;
+  color: var(--wp-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.wp-history-list {
+  display: grid;
+  gap: 9px;
+}
+
+.wp-history-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid var(--wp-border);
+  border-radius: 12px;
+  background: #101210;
+}
+
+.wp-history-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  height: 36px;
+  border-radius: 11px;
+  color: var(--wp-green);
+  background: var(--wp-green-soft);
+  font-weight: 900;
+}
+
+.wp-history-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.wp-history-main strong {
+  font-size: 12px;
+}
+
+.wp-history-main span,
+.wp-history-main small {
+  color: var(--wp-muted);
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.wp-history-status {
+  padding: 5px 7px;
+  border-radius: 6px;
+  color: var(--wp-yellow);
+  background: rgba(213, 255, 120, 0.08);
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.wp-history-status.is-complete {
+  color: var(--wp-green);
+  background: var(--wp-green-soft);
+}
+
+.wp-delete-session {
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--wp-border);
+  border-radius: 8px;
+  color: var(--wp-muted);
+  background: transparent;
+  font-size: 18px;
+}
+
+.wp-delete-session:hover {
+  border-color: rgba(255, 120, 120, 0.5);
+  color: #ff9a9a;
+}
+
+/* Safety notice */
+
+.wp-safety-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 17px;
+  border: 1px solid rgba(213, 255, 120, 0.2);
+  border-radius: 14px;
+  background: rgba(213, 255, 120, 0.04);
+}
+
+.wp-safety-note > span {
+  color: var(--wp-yellow);
+  font-size: 19px;
+}
+
+.wp-safety-note strong {
+  color: var(--wp-yellow);
+  font-size: 12px;
+}
+
+.wp-safety-note p {
+  margin: 5px 0 0;
+  color: var(--wp-muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.wp-storage-note {
+  margin: 13px 0 0;
+  color: var(--wp-muted);
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* Keyboard accessibility */
+
+.workout-planner button:focus-visible,
+.workout-planner input:focus-visible,
+.workout-planner select:focus-visible {
+  outline: 2px solid var(--wp-yellow);
+  outline-offset: 3px;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .wp-goal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wp-week-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 640px) {
+  .workout-planner {
+    padding: 12px;
+    border-radius: 14px;
+  }
+
+  .wp-hero {
+    padding: 23px 18px;
+    border-radius: 17px;
+  }
+
+  .wp-hero-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 17px;
+    font-size: 34px;
+  }
+
+  .wp-summary-grid {
+    gap: 8px;
+  }
+
+  .wp-stat-card {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+    padding: 12px;
+  }
+
+  .wp-stat-icon {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+  }
+
+  .wp-stat-card p {
+    font-size: 10px;
+  }
+
+  .wp-stat-card strong {
+    font-size: 20px;
+  }
+
+  .wp-panel {
+    padding: 17px 13px;
+    border-radius: 16px;
+  }
+
+  .wp-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .wp-date-field {
+    width: 100%;
+  }
+
+  .wp-settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wp-workout-intro {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .wp-exercise-card {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 10px;
+    padding: 13px;
+  }
+
+  .wp-exercise-number {
+    width: 32px;
+    height: 32px;
+  }
+
+  .wp-complete-check {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .wp-exercise-metrics {
+    gap: 5px;
+  }
+
+  .wp-week-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wp-history-item {
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .wp-history-status,
+  .wp-delete-session {
+    align-self: center;
+  }
+
+  .wp-session-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .wp-primary-button,
+  .wp-secondary-button {
+    width: 100%;
+  }
+
+  .wp-action-hint {
+    flex-basis: auto;
+  }
+}
+
+@media (max-width: 380px) {
+  .wp-hero-icon {
+    display: none;
+  }
+
+  .wp-goal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wp-week-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wp-history-status {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workout-planner *,
+  .workout-planner *::before,
+  .workout-planner *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Expand Workout Planner to use the available screen width */
+.workout-planner {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Allow the main content sections to expand */
+.workout-planner .wp-hero,
+.workout-planner .wp-summary,
+.workout-planner .wp-section {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Keep padding from making elements overflow */
+.workout-planner *,
+.workout-planner *::before,
+.workout-planner *::after {
+  box-sizing: border-box;
+}
+
+/* Full-width Workout Planner layout */
+.workout-planner {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  box-sizing: border-box;
+}
+
+/* Make the actual planner sections fill their container */
+.workout-planner .wp-hero,
+.workout-planner .wp-summary-grid,
+.workout-planner .wp-panel {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}

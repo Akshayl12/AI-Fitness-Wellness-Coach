@@ -1,0 +1,33 @@
+
+.privacy-feature {
+  --feature-accent: #4ade80;
+}
+
+.privacy-feature .feature-button {
+  background: var(--feature-accent);
+}
+
+.privacy-status > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--feature-border);
+  overflow-wrap: anywhere;
+}
+
+.privacy-status > div span {
+  color: var(--feature-muted);
+}
+
+.privacy-toggle {
+  display: flex !important;
+  align-items: center;
+  gap: 12px !important;
+}
+
+.privacy-toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--feature-accent);
+}

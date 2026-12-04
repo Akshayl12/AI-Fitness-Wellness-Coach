@@ -1,0 +1,464 @@
+
+.cook-page {
+  --cook-green: #39f59a;
+  --cook-green-dark: #16a765;
+  --cook-bg: #050706;
+  --cook-panel: #0d120f;
+  --cook-border: #202b24;
+  --cook-muted: #98a69d;
+  min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 32px clamp(18px, 4vw, 56px) 64px;
+  background: var(--cook-bg);
+  color: #f4f8f5;
+  font-family: inherit;
+}
+
+.cook-page * {
+  box-sizing: border-box;
+}
+
+.cook-header {
+  max-width: 1100px;
+  margin: 0 auto 28px;
+}
+
+.cook-back-button {
+  padding: 10px 15px;
+  border: 1px solid var(--cook-border);
+  border-radius: 10px;
+  background: #101511;
+  color: #e5eee8;
+  cursor: pointer;
+  font-size: 14px;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.cook-back-button:hover {
+  border-color: var(--cook-green);
+  color: var(--cook-green);
+}
+
+.cook-eyebrow {
+  margin: 24px 0 10px;
+  color: var(--cook-green);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.cook-header h1 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.15;
+  letter-spacing: -1.4px;
+}
+
+.cook-subtitle {
+  margin: 12px 0 0;
+  color: var(--cook-muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.cook-hero,
+.cook-form,
+.cook-results {
+  max-width: 1100px;
+  margin: 0 auto 24px;
+  border: 1px solid var(--cook-border);
+  border-radius: 20px;
+  background: var(--cook-panel);
+}
+
+.cook-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(24px, 4vw, 42px);
+  background:
+    radial-gradient(ellipse at 90% 10%, #143522 0%, transparent 45%),
+    var(--cook-panel);
+}
+
+.cook-status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: var(--cook-green);
+  box-shadow: 0 0 12px #39f59a66;
+}
+
+.cook-hero > div:first-child {
+  color: var(--cook-green);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.cook-hero h2 {
+  max-width: 650px;
+  margin: 18px 0 10px;
+  color: #f4f8f5;
+  font-size: clamp(23px, 3vw, 34px);
+  line-height: 1.25;
+  letter-spacing: -0.7px;
+}
+
+.cook-hero p {
+  max-width: 620px;
+  margin: 0;
+  color: var(--cook-muted);
+  font-size: 14px;
+  line-height: 1.8;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.cook-hero-icon {
+  display: grid;
+  flex: 0 0 100px;
+  width: 100px;
+  height: 100px;
+  place-items: center;
+  border: 1px solid #28543a;
+  border-radius: 24px;
+  background: #102319;
+  font-size: 44px;
+}
+
+.cook-form {
+  padding: clamp(22px, 3vw, 36px);
+}
+
+.cook-section-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.cook-step-number {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid #28543a;
+  border-radius: 12px;
+  background: #112319;
+  color: var(--cook-green);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.cook-section-heading h2 {
+  margin: 1px 0 6px;
+  font-size: 20px;
+}
+
+.cook-section-heading p {
+  margin: 0;
+  color: var(--cook-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cook-field-label,
+.cook-preferences-grid label {
+  display: grid;
+  gap: 9px;
+  color: #e7eee9;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cook-page textarea,
+.cook-page select,
+.cook-page input[type="number"] {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #29372d;
+  border-radius: 11px;
+  outline: none;
+  background: #080b09;
+  color: #f4f8f5;
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.cook-page textarea {
+  display: block;
+  min-height: 115px;
+  margin-top: 10px;
+  padding: 14px 15px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.cook-page textarea::placeholder {
+  color: #647269;
+}
+
+.cook-page select,
+.cook-page input[type="number"] {
+  height: 46px;
+  padding: 0 12px;
+}
+
+.cook-page textarea:focus,
+.cook-page select:focus,
+.cook-page input[type="number"]:focus {
+  border-color: var(--cook-green);
+  box-shadow: 0 0 0 3px #39f59a18;
+}
+
+.cook-or-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0;
+  color: #839087;
+}
+
+.cook-or-divider span {
+  flex: 1;
+  height: 1px;
+  background: var(--cook-border);
+}
+
+.cook-or-divider small {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.cook-hidden-input {
+  display: none;
+}
+
+.cook-upload-area {
+  display: flex;
+  width: 100%;
+  min-height: 150px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 22px;
+  border: 1px dashed #355441;
+  border-radius: 14px;
+  background: #0a100c;
+  color: #f1f6f2;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.cook-upload-area:hover {
+  border-color: var(--cook-green);
+  background: #0f1a12;
+}
+
+.cook-upload-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 13px;
+  background: #173522;
+  color: var(--cook-green);
+  font-size: 27px;
+}
+
+.cook-upload-area strong {
+  font-size: 14px;
+}
+
+.cook-upload-area > span:last-child {
+  color: var(--cook-muted);
+  font-size: 12px;
+}
+
+.cook-photo-preview {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px;
+  border: 1px solid var(--cook-border);
+  border-radius: 14px;
+  background: #080b09;
+  overflow-wrap: anywhere;
+}
+
+.cook-photo-preview img {
+  width: 100px;
+  height: 100px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.cook-photo-details {
+  display: grid;
+  gap: 8px;
+}
+
+.cook-photo-details strong {
+  font-size: 13px;
+}
+
+.cook-photo-details span {
+  color: var(--cook-muted);
+  font-size: 12px;
+}
+
+.cook-photo-details button {
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ff8e8e;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.cook-preferences-heading {
+  margin-top: 34px;
+}
+
+.cook-preferences-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.cook-generate-button {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 28px;
+  border: 1px solid var(--cook-green);
+  border-radius: 12px;
+  background: var(--cook-green);
+  color: #041009;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 900;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.cook-generate-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #65ffb1;
+}
+
+.cook-generate-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.cook-error {
+  margin: 18px 0 0;
+  color: #ff8989;
+  font-size: 13px;
+}
+
+.cook-results {
+  padding: clamp(22px, 3vw, 36px);
+}
+
+.cook-results .cook-eyebrow {
+  margin-top: 0;
+}
+
+.cook-results > h2 {
+  margin: 0 0 20px;
+  font-size: 25px;
+}
+
+.cook-recipe-card {
+  padding: 22px;
+  border: 1px solid var(--cook-border);
+  border-radius: 14px;
+  background: #080b09;
+}
+
+.cook-recipe-tag {
+  display: inline-block;
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: #12301f;
+  color: var(--cook-green);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.cook-recipe-card h3 {
+  margin: 15px 0 8px;
+  font-size: 19px;
+}
+
+.cook-recipe-card p,
+.cook-demo-note {
+  color: var(--cook-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.cook-recipe-card small {
+  color: #c2cec5;
+  line-height: 1.8;
+}
+
+.cook-demo-note {
+  margin: 16px 0 0;
+}
+
+@media (max-width: 760px) {
+  .cook-page {
+    padding: 20px 14px 36px;
+  }
+
+  .cook-hero {
+    align-items: flex-start;
+  }
+
+  .cook-hero-icon {
+    flex-basis: 65px;
+    width: 65px;
+    height: 65px;
+    border-radius: 18px;
+    font-size: 30px;
+  }
+
+  .cook-preferences-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .cook-header h1 {
+    letter-spacing: -0.8px;
+  }
+}
+
+@media (max-width: 420px) {
+  .cook-hero-icon {
+    display: none;
+  }
+
+  .cook-photo-preview {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .cook-photo-preview img {
+    width: 100%;
+    height: 180px;
+  }
+}

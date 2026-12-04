@@ -1,0 +1,59 @@
+
+.busy-rescheduler {
+  --feature-accent: #a3e635;
+
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  box-sizing: border-box;
+
+  color: var(--text-color, inherit);
+  background: var(--background-color, transparent);
+
+  padding: 24px;
+}
+
+.busy-rescheduler *,
+.busy-rescheduler *::before,
+.busy-rescheduler *::after {
+  box-sizing: border-box;
+}
+
+.busy-rescheduler .feature-header {
+  width: 100%;
+  max-width: none;
+  margin-bottom: 24px;
+}
+
+.busy-rescheduler .feature-header h1 {
+  margin: 8px 0;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.busy-rescheduler .feature-header p {
+  line-height: 1.6;
+  color: var(--text-secondary, inherit);
+}
+
+.busy-rescheduler .feature-button {
+  background: var(--feature-accent);
+  color: #14200b;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  cursor: pointer;
+}
+
+.busy-rescheduler input,
+.busy-rescheduler select,
+.busy-rescheduler textarea {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .busy-rescheduler {
+    padding: 14px;
+  }
+}

@@ -1,0 +1,124 @@
+:root {
+  color-scheme: dark;
+  --premium-bg: #080b09;
+  --premium-panel: #111713;
+  --premium-panel-2: #151d18;
+  --premium-line: #29372e;
+  --premium-text: #f2f7f2;
+  --premium-muted: #9aa99e;
+  --premium-green: #21d69a;
+  --premium-lime: #d4fb67;
+}
+
+html, body, #root { background: var(--premium-bg); color: var(--premium-text); }
+body { font-family: 'DM Sans', Inter, system-ui, sans-serif; }
+
+/* Shared visual language across every feature, not only the dashboard. */
+.fitness-app, .dashboard-main, .feature-page-main, .feature-hub-main,
+.budget-meal-page, .cook-page, .ai-chat-page, .food-history-page,
+.weekly-wellness-page, .nutrition-planner, .workout-planner,
+.mw-standalone, .feature-page, .feature-hub, .profile-page-main {
+  color: var(--premium-text) !important;
+  background-color: var(--premium-bg) !important;
+}
+.dashboard-panel, .feature-panel, .feature-page-panel, .meal-budget-summary,
+.meal-settings-form, .meal-next-step, .meal-recommendation-card,
+.cook-hero, .cook-form, .cook-results, .food-history-card,
+.ai-chat-messages, .ai-chat-header, .ai-chat-form, .nutrition-card,
+.workout-card, .profile-page-panel, .feature-card {
+  color: var(--premium-text) !important;
+  background: linear-gradient(145deg, #151d18, #101612) !important;
+  border: 1px solid var(--premium-line) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 32px #00000020;
+}
+
+input, select, textarea,
+.dashboard-panel input, .dashboard-panel select, .dashboard-panel textarea,
+.feature-panel input, .feature-panel select, .feature-panel textarea,
+.meal-settings-form input, .meal-settings-form select, .meal-settings-form textarea,
+.cook-form input, .cook-form select, .cook-form textarea {
+  color: var(--premium-text) !important;
+  background: #0c120e !important;
+  border: 1px solid #34483a !important;
+  border-radius: 10px !important;
+}
+input::placeholder, textarea::placeholder { color: #78887c !important; }
+button, .subtle-button, .feature-button, .meal-primary-button,
+.cook-generate-button, .ai-workout-button {
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+}
+.subtle-button, .feature-button, .meal-primary-button,
+.cook-generate-button, .ai-workout-button,
+button[type="submit"] {
+  background: linear-gradient(100deg, #19b982, #c8f45c) !important;
+  color: #07130c !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  font-weight: 750 !important;
+}
+.subtle-button:hover, .feature-button:hover, .meal-primary-button:hover,
+.cook-generate-button:hover, .ai-workout-button:hover, button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 24px #21d69a30;
+}
+.muted, .feature-eyebrow, .meal-eyebrow, .cook-eyebrow { color: var(--premium-muted) !important; }
+
+/* Expanded navigation matches the supplied reference dashboard. */
+.fitness-app { --sidebar-expanded-width: 208px; --sidebar-collapsed-width: 68px; }
+.icon-sidebar { background: #090e0b !important; border-right: 1px solid #203329 !important; }
+.sidebar-header { border-bottom-color: #203329 !important; }
+.sidebar-brand { color: #f4f8f3 !important; font-weight: 750; letter-spacing: -.3px; }
+.icon-nav { gap: 5px !important; margin-top: 22px !important; padding: 0 9px; align-items: stretch !important; }
+.icon-nav-button, .logout-button {
+  width: 100% !important; min-height: 40px; height: auto !important;
+  display: flex !important; justify-content: flex-start !important; gap: 11px;
+  padding: 9px 11px !important; border-radius: 9px !important;
+  color: #a6b5aa !important; font-size: 12px !important;
+}
+.icon-nav-button.selected { background: #123e2d !important; color: #e8fff2 !important; box-shadow: inset 0 0 0 1px #1a7955 !important; }
+.icon-nav-button:hover, .logout-button:hover { background: #17251c !important; color: #eafff0 !important; }
+.sidebar-icon { width: 18px; min-width: 18px; text-align: center; font-size: 15px !important; }
+.sidebar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.logout-button { margin: auto 9px 8px !important; width: calc(100% - 18px) !important; border-top: 1px solid #203329 !important; border-radius: 0 0 9px 9px !important; padding-top: 17px !important; }
+.topbar { border-bottom-color: #25342b !important; }
+.search-box, .round-button, .theme-toggle, .floating-menu { background: #111a14 !important; border-color: #2b3d31 !important; color: var(--premium-text) !important; }
+
+/* Premium sign-in and sign-up screens. */
+.auth-page {
+  min-height: 100vh !important; display: grid !important; place-items: center !important;
+  padding: 28px !important; color: var(--premium-text) !important;
+  background: radial-gradient(ellipse at 18% 15%, #143d2b 0, transparent 38%),
+              radial-gradient(ellipse at 85% 85%, #233515 0, transparent 32%), #070b08 !important;
+}
+.auth-card {
+  width: min(100%, 460px) !important; padding: 42px !important;
+  background: linear-gradient(150deg, #17221a, #0d130f) !important;
+  border: 1px solid #34513d !important; border-radius: 22px !important;
+  box-shadow: 0 28px 90px #0009 !important;
+  animation: auth-rise .55s cubic-bezier(.2,.8,.2,1) both;
+}
+.auth-card h1 { font-family: Manrope, sans-serif !important; font-size: 30px !important; color: #f5f8f4 !important; }
+.auth-card h2 { color: #f5f8f4 !important; margin-top: 30px !important; }
+.auth-card label { color: #c5d1c7 !important; font-size: 13px !important; font-weight: 650; }
+.auth-card input { margin-top: 7px; padding: 14px !important; }
+.auth-card button[type="submit"] { padding: 15px !important; letter-spacing: .6px; }
+.auth-card .error { color: #ff9292 !important; }
+.auth-loading-screen { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 12px; background: #080b09; color: #b7c7bb; }
+.auth-loading-mark { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px; background: #143e2b; color: var(--premium-lime); font-size: 28px; animation: breathe 1.3s ease-in-out infinite; }
+
+/* Gentle motion, with accessibility support. */
+.dashboard-panel, .feature-panel, .meal-recommendation-card, .cook-recipe-card, .feature-card { animation: panel-in .42s ease both; }
+@keyframes panel-in { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes auth-rise { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes breathe { 50% { transform: scale(1.07); box-shadow: 0 0 28px #21d69a30; } }
+@media (max-width: 760px) {
+  .auth-card { padding: 28px !important; }
+  .fitness-app { --sidebar-expanded-width: 178px; }
+  .icon-nav-button { font-size: 11px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+/* Keep the requested dark-green product identity consistent across all feature routes. */
+.theme-toggle { display: none !important; }

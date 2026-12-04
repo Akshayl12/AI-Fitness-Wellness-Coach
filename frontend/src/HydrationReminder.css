@@ -1,0 +1,23 @@
+
+.hydration-feature {
+  --feature-accent: #38bdf8;
+}
+
+.hydration-feature .feature-button {
+  background: var(--feature-accent);
+}
+
+.hydration-list {
+  display: grid;
+  gap: 10px;
+}
+
+.hydration-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  background: #0c151a;
+  border: 1px solid var(--feature-border);
+  border-radius: 10px;
+}

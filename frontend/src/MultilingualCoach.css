@@ -1,0 +1,13 @@
+
+.multilingual-feature {
+  --feature-accent: #f472b6;
+}
+
+.multilingual-feature .feature-button {
+  background: var(--feature-accent);
+}
+
+.multilingual-feature textarea {
+  min-height: 130px;
+  resize: vertical;
+}

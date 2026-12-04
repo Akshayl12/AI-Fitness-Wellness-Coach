@@ -1,0 +1,26 @@
+# Secrets and local configuration
+.env
+backend/.env
+frontend/.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Frontend
+node_modules/
+dist/
+
+# Local database and uploads
+backend/*.db
+*.sqlite
+*.sqlite3
+uploads/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

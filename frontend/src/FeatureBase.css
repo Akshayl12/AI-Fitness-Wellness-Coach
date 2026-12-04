@@ -1,0 +1,239 @@
+
+/* ===== BLACK + GREEN THEME FOR ALL WELLNESS FEATURES ===== */
+
+.feature-page {
+  --background-color: #080a09;
+  --card-background: #111512;
+  --input-background: #0b1711;
+  --border-color: #244332;
+  --text-color: #f2f7f3;
+  --text-secondary: #a1b0a5;
+  --feature-accent: #55d597;
+
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 24px;
+  box-sizing: border-box;
+  color: var(--text-color);
+  background: var(--background-color);
+  border-radius: 16px;
+}
+
+.feature-page,
+.feature-page *,
+.feature-page *::before,
+.feature-page *::after {
+  box-sizing: border-box;
+}
+
+.feature-page .feature-header {
+  width: 100%;
+  max-width: none;
+  margin: 0 0 24px;
+}
+
+.feature-page .feature-eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: #55d597;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.feature-page .feature-header h1 {
+  margin: 8px 0;
+  color: #f2f7f3;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.feature-page .feature-header p,
+.feature-page .feature-note {
+  color: #a1b0a5;
+  line-height: 1.6;
+}
+
+.feature-page .feature-panel,
+.feature-page .feature-card,
+.feature-page .feature-form,
+.feature-page .feature-content {
+  display: block;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin-bottom: 20px;
+  padding: 20px;
+  color: #f2f7f3;
+  background: #111512;
+  border: 1px solid #244332;
+  border-radius: 14px;
+}
+
+.feature-page .consistency-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+.feature-page label {
+  display: block;
+  min-width: 0;
+  color: #f2f7f3;
+  font-weight: 500;
+}
+
+.feature-page input,
+.feature-page select,
+.feature-page textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-top: 8px;
+  padding: 12px;
+  color: #f2f7f3;
+  background: #0b1711;
+  border: 1px solid #244332;
+  border-radius: 8px;
+  accent-color: #55d597;
+}
+
+.feature-page input::placeholder,
+.feature-page textarea::placeholder {
+  color: #82968a;
+}
+
+.feature-page input:focus,
+.feature-page select:focus,
+.feature-page textarea:focus {
+  outline: 2px solid #55d597;
+  outline-offset: 2px;
+}
+
+.feature-page option {
+  color: #f2f7f3;
+  background: #111512;
+}
+
+.feature-page .feature-button {
+  margin-top: 18px;
+  padding: 12px 18px;
+  color: #07140c;
+  background: #55d597;
+  border: none;
+  border-radius: 9px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.feature-page .feature-button:hover {
+  background: #70e4aa;
+}
+
+.feature-page .feature-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.feature-page .feature-error {
+  color: #ff9292;
+}
+
+.feature-page .consistency-row {
+  margin: 16px 0;
+}
+
+.feature-page .consistency-row > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.feature-page progress {
+  width: 100%;
+  accent-color: #55d597;
+}
+
+/* Keep feature content full width */
+.feature-page .feature-header,
+.feature-page .feature-panel,
+.feature-page .feature-form,
+.feature-page .feature-grid {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+}
+
+/* Override old dark/light theme colors inside feature pages */
+.theme-dark .feature-page,
+.theme-light .feature-page {
+  color: #f2f7f3 !important;
+  background: #080a09 !important;
+}
+
+.theme-dark .feature-page .feature-panel,
+.theme-dark .feature-page .feature-card,
+.theme-dark .feature-page .feature-form,
+.theme-dark .feature-page .feature-content,
+.theme-light .feature-page .feature-panel,
+.theme-light .feature-page .feature-card,
+.theme-light .feature-page .feature-form,
+.theme-light .feature-page .feature-content {
+  color: #f2f7f3 !important;
+  background: #111512 !important;
+  border-color: #244332 !important;
+}
+
+.theme-dark .feature-page .feature-header h1,
+.theme-light .feature-page .feature-header h1,
+.theme-dark .feature-page label,
+.theme-light .feature-page label {
+  color: #f2f7f3 !important;
+}
+
+.theme-dark .feature-page .feature-header p,
+.theme-light .feature-page .feature-header p,
+.theme-dark .feature-page .feature-note,
+.theme-light .feature-page .feature-note {
+  color: #a1b0a5 !important;
+}
+
+.theme-dark .feature-page input,
+.theme-dark .feature-page select,
+.theme-dark .feature-page textarea,
+.theme-light .feature-page input,
+.theme-light .feature-page select,
+.theme-light .feature-page textarea {
+  color: #f2f7f3 !important;
+  background: #0b1711 !important;
+  border-color: #244332 !important;
+}
+
+.theme-dark .feature-page .feature-button,
+.theme-light .feature-page .feature-button {
+  color: #07140c !important;
+  background: #55d597 !important;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+  .feature-page {
+    padding: 14px;
+  }
+
+  .feature-page .feature-panel,
+  .feature-page .feature-card,
+  .feature-page .feature-form,
+  .feature-page .feature-content {
+    padding: 15px;
+  }
+
+  .feature-page .consistency-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
